@@ -1,0 +1,95 @@
+name: "Zhang Wei"
+
+contact:
+  email: zhangwei@example.com
+  phone: "+86 138-0000-0000"
+  location: "Beijing, China"
+  website: "https://zhangwei.dev"
+  github: zhangwei
+  linkedin: zhangwei
+
+summary: >
+  Senior Software Engineer with 6+ years of experience in distributed systems
+  and cloud-native applications. Passionate about building scalable, reliable
+  infrastructure and mentoring engineering teams.
+
+experience:
+  - company: "ByteTech Inc."
+    position: "Senior Software Engineer"
+    date: "2022.03 - Present"
+    location: "Beijing"
+    highlights:
+      - "Led migration of monolithic services to microservices architecture, reducing deployment time by 70%"
+      - "Designed and implemented a real-time data pipeline processing 10M+ events/day using Kafka and Flink"
+      - "Mentored 4 junior engineers, establishing code review practices that reduced production bugs by 40%"
+
+  - company: "CloudSoft Technologies"
+    position: "Software Engineer"
+    date: "2019.07 - 2022.02"
+    location: "Shanghai"
+    highlights:
+      - "Built RESTful APIs serving 50K+ RPM with Go and PostgreSQL"
+      - "Implemented CI/CD pipelines using GitHub Actions, reducing release cycle from 2 weeks to 2 days"
+      - "Optimized database queries, improving API response time by 60%"
+
+  - company: "DataFlow Startup"
+    position: "Junior Developer"
+    date: "2018.06 - 2019.06"
+    location: "Hangzhou"
+    highlights:
+      - "Developed web applications using Python/Django and React"
+      - "Contributed to open-source ETL framework with 2K+ GitHub stars"
+
+education:
+  - institution: "Tsinghua University"
+    degree: "M.S. in Computer Science"
+    date: "2016.09 - 2018.06"
+    gpa: "3.8/4.0"
+    highlights:
+      - "Research focus: Distributed consensus algorithms"
+      - "Published paper at OSDI 2018"
+
+  - institution: "Zhejiang University"
+    degree: "B.S. in Software Engineering"
+    date: "2012.09 - 2016.06"
+    gpa: "3.7/4.0"
+
+skills:
+  - category: "Languages"
+    items: ["Go", "Python", "Java", "TypeScript", "SQL", "Rust"]
+  - category: "Frameworks"
+    items: ["gRPC", "Gin", "Django", "Spring Boot", "React"]
+  - category: "Infrastructure"
+    items: ["Kubernetes", "Docker", "AWS", "Terraform", "Kafka", "Redis"]
+  - category: "Tools"
+    items: ["Git", "Linux", "PostgreSQL", "MongoDB", "Prometheus", "Grafana"]
+
+projects:
+  - name: "Distributed Task Scheduler"
+    tech: "Go, etcd, gRPC"
+    date: "2023"
+    description: "A fault-tolerant distributed task scheduling system supporting cron and one-time tasks."
+    highlights:
+      - "Handles 100K+ scheduled tasks with sub-second scheduling accuracy"
+      - "Implemented leader election using etcd for high availability"
+
+  - name: "Log Aggregation Platform"
+    tech: "Python, Elasticsearch, Kibana"
+    date: "2022"
+    highlights:
+      - "Centralized logging for 50+ microservices with structured query support"
+      - "Reduced mean-time-to-detection (MTTD) for production issues by 80%"
+
+certifications:
+  - name: "AWS Solutions Architect - Professional"
+    issuer: "Amazon Web Services"
+    date: "2023"
+  - name: "Certified Kubernetes Administrator (CKA)"
+    issuer: "CNCF"
+    date: "2022"
+
+languages:
+  - name: "Chinese"
+    level: "Native"
+  - name: "English"
+    level: "Fluent (IELTS 7.5)"

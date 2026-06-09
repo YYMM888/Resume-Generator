@@ -1,0 +1,156 @@
+// Classic Resume Template - Clean and professional
+#set page(margin: (x: 2cm, y: 1.8cm))
+#set text(font: ("Times New Roman", "SimSun"), size: 10.5pt)
+#set par(justify: true, leading: 0.65em)
+
+// Header
+#align(center)[
+  #text(size: 22pt, weight: "bold")[{{ name | typst_escape }}]
+
+  #v(4pt)
+
+  #text(size: 9.5pt, fill: rgb("#555555"))[
+    {% if contact.email %}#link("mailto:{{ contact.email }}")[{{ contact.email | typst_escape }}]{% endif %}
+    {% if contact.phone %} #sym.bar.v {{ contact.phone }}{% endif %}
+    {% if contact.location %} #sym.bar.v {{ contact.location }}{% endif %}
+    {% if contact.website %} #sym.bar.v #link("{{ contact.website }}")[{{ contact.website | typst_escape }}]{% endif %}
+    {% if contact.github %} #sym.bar.v #link("https://github.com/{{ contact.github }}")[github.com/{{ contact.github }}]{% endif %}
+    {% if contact.linkedin %} #sym.bar.v #link("https://linkedin.com/in/{{ contact.linkedin }}")[LinkedIn]{% endif %}
+  ]
+]
+
+#v(8pt)
+#line(length: 100%, stroke: 0.5pt + rgb("#cccccc"))
+
+{% if summary %}
+// Summary
+#v(6pt)
+#text(size: 11.5pt, weight: "bold")[Summary]
+#v(3pt)
+
+{{ summary | typst_escape }}
+{% endif %}
+
+{% if experience %}
+// Experience
+#v(8pt)
+#text(size: 11.5pt, weight: "bold")[Work Experience]
+#v(2pt)
+#line(length: 100%, stroke: 0.3pt + rgb("#dddddd"))
+
+{% for exp in experience %}
+#v(6pt)
+#grid(
+  columns: (1fr, auto),
+  align: (left, right),
+  [#text(weight: "bold")[{{ exp.position | typst_escape }}] --- _{{ exp.company | typst_escape }}_],
+  [#text(size: 9pt, fill: rgb("#666666"))[{{ exp.date | default("", true) }}]],
+)
+{% if exp.location %}
+#text(size: 9pt, fill: rgb("#666666"))[{{ exp.location }}]
+{% endif %}
+{% if exp.highlights %}
+#v(2pt)
+{% for item in exp.highlights %}
+- {{ item | typst_escape }}
+{% endfor %}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if education %}
+// Education
+#v(8pt)
+#text(size: 11.5pt, weight: "bold")[Education]
+#v(2pt)
+#line(length: 100%, stroke: 0.3pt + rgb("#dddddd"))
+
+{% for edu in education %}
+#v(6pt)
+#grid(
+  columns: (1fr, auto),
+  align: (left, right),
+  [#text(weight: "bold")[{{ edu.degree | typst_escape }}]],
+  [#text(size: 9pt, fill: rgb("#666666"))[{{ edu.date | default("", true) }}]],
+)
+#text[_{{ edu.institution | typst_escape }}_]
+{% if edu.gpa %}
+#text(size: 9.5pt)[ | GPA: {{ edu.gpa }}]
+{% endif %}
+{% if edu.highlights %}
+#v(2pt)
+{% for item in edu.highlights %}
+- {{ item | typst_escape }}
+{% endfor %}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if skills %}
+// Skills
+#v(8pt)
+#text(size: 11.5pt, weight: "bold")[Skills]
+#v(2pt)
+#line(length: 100%, stroke: 0.3pt + rgb("#dddddd"))
+#v(4pt)
+
+{% for skill in skills %}
+#text(weight: "bold")[{{ skill.category | typst_escape }}:] {{ skill["items"] | join(", ") | typst_escape }}
+#v(2pt)
+{% endfor %}
+{% endif %}
+
+{% if projects %}
+// Projects
+#v(8pt)
+#text(size: 11.5pt, weight: "bold")[Projects]
+#v(2pt)
+#line(length: 100%, stroke: 0.3pt + rgb("#dddddd"))
+
+{% for proj in projects %}
+#v(6pt)
+#grid(
+  columns: (1fr, auto),
+  align: (left, right),
+  [#text(weight: "bold")[{{ proj.name | typst_escape }}]{% if proj.tech %} #text(size: 9pt, fill: rgb("#666666"))[\| {{ proj.tech }}]{% endif %}],
+  [#text(size: 9pt, fill: rgb("#666666"))[{{ proj.date | default("", true) }}]],
+)
+{% if proj.description %}
+{{ proj.description | typst_escape }}
+{% endif %}
+{% if proj.highlights %}
+#v(2pt)
+{% for item in proj.highlights %}
+- {{ item | typst_escape }}
+{% endfor %}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if certifications %}
+// Certifications
+#v(8pt)
+#text(size: 11.5pt, weight: "bold")[Certifications]
+#v(2pt)
+#line(length: 100%, stroke: 0.3pt + rgb("#dddddd"))
+#v(4pt)
+
+{% for cert in certifications %}
+- #text(weight: "bold")[{{ cert.name | typst_escape }}]{% if cert.issuer %} --- {{ cert.issuer | typst_escape }}{% endif %}{% if cert.date %} ({{ cert.date }}){% endif %}
+
+{% endfor %}
+{% endif %}
+
+{% if languages %}
+// Languages
+#v(8pt)
+#text(size: 11.5pt, weight: "bold")[Languages]
+#v(2pt)
+#line(length: 100%, stroke: 0.3pt + rgb("#dddddd"))
+#v(4pt)
+
+{% for lang in languages %}
+#text(weight: "bold")[{{ lang.name | typst_escape }}]: {{ lang.level | default("", true) }}
+#v(2pt)
+{% endfor %}
+{% endif %}

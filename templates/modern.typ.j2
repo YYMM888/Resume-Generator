@@ -1,0 +1,218 @@
+// Modern Resume Template - Sidebar layout with accent color
+#let accent = rgb("#2b6cb0")
+#let light-gray = rgb("#f7f7f7")
+#let dark-text = rgb("#2d3748")
+#let muted = rgb("#718096")
+
+#set page(margin: (x: 1.5cm, y: 1.5cm))
+#set text(font: ("Arial", "Microsoft YaHei"), size: 10pt, fill: dark-text)
+#set par(justify: true, leading: 0.6em)
+
+// Header with accent bar
+#rect(
+  width: 100%,
+  fill: accent,
+  radius: 3pt,
+  inset: (x: 16pt, y: 14pt),
+)[
+  #text(size: 24pt, weight: "bold", fill: white)[{{ name | typst_escape }}]
+  #v(4pt)
+  #text(size: 10pt, fill: rgb("#e2e8f0"))[
+    {% if contact.email %}{{ contact.email | typst_escape }}{% endif %}
+    {% if contact.phone %} #h(12pt) {{ contact.phone }}{% endif %}
+    {% if contact.location %} #h(12pt) {{ contact.location }}{% endif %}
+  ]
+  #v(2pt)
+  #text(size: 9pt, fill: rgb("#e2e8f0"))[
+    {% if contact.website %}#link("{{ contact.website }}")[#underline[{{ contact.website | typst_escape }}]]{% endif %}
+    {% if contact.github %} #h(12pt) #link("https://github.com/{{ contact.github }}")[#underline[github.com/{{ contact.github }}]]{% endif %}
+    {% if contact.linkedin %} #h(12pt) #link("https://linkedin.com/in/{{ contact.linkedin }}")[#underline[LinkedIn]]{% endif %}
+  ]
+]
+
+#v(10pt)
+
+{% if summary %}
+// Summary
+#text(size: 10pt, style: "italic", fill: muted)[{{ summary | typst_escape }}]
+#v(10pt)
+{% endif %}
+
+{% if experience %}
+// Section: Experience
+#text(size: 13pt, weight: "bold", fill: accent)[Experience]
+#v(2pt)
+#line(length: 100%, stroke: 1.5pt + accent)
+
+{% for exp in experience %}
+#v(8pt)
+#grid(
+  columns: (1fr, auto),
+  align: (left, right),
+  [
+    #text(size: 11pt, weight: "bold")[{{ exp.position | typst_escape }}]
+    #h(6pt)
+    #text(size: 10pt, fill: muted)[{{ exp.company | typst_escape }}]
+  ],
+  [
+    #rect(fill: light-gray, radius: 2pt, inset: (x: 6pt, y: 3pt))[
+      #text(size: 8.5pt, fill: muted)[{{ exp.date | default("", true) }}]
+    ]
+  ],
+)
+{% if exp.location %}
+#text(size: 9pt, fill: muted)[{{ exp.location }}]
+{% endif %}
+{% if exp.highlights %}
+#v(3pt)
+{% for item in exp.highlights %}
+#grid(
+  columns: (14pt, 1fr),
+  align: (center, left),
+  [#text(fill: accent)[•]],
+  [{{ item | typst_escape }}],
+)
+#v(1pt)
+{% endfor %}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if education %}
+// Section: Education
+#v(10pt)
+#text(size: 13pt, weight: "bold", fill: accent)[Education]
+#v(2pt)
+#line(length: 100%, stroke: 1.5pt + accent)
+
+{% for edu in education %}
+#v(8pt)
+#grid(
+  columns: (1fr, auto),
+  align: (left, right),
+  [
+    #text(size: 11pt, weight: "bold")[{{ edu.degree | typst_escape }}]
+    #h(6pt)
+    #text(size: 10pt, fill: muted)[{{ edu.institution | typst_escape }}]
+  ],
+  [
+    #rect(fill: light-gray, radius: 2pt, inset: (x: 6pt, y: 3pt))[
+      #text(size: 8.5pt, fill: muted)[{{ edu.date | default("", true) }}]
+    ]
+  ],
+)
+{% if edu.gpa %}
+#text(size: 9.5pt, fill: muted)[GPA: {{ edu.gpa }}]
+{% endif %}
+{% if edu.highlights %}
+#v(3pt)
+{% for item in edu.highlights %}
+#grid(
+  columns: (14pt, 1fr),
+  align: (center, left),
+  [#text(fill: accent)[•]],
+  [{{ item | typst_escape }}],
+)
+#v(1pt)
+{% endfor %}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if skills %}
+// Section: Skills
+#v(10pt)
+#text(size: 13pt, weight: "bold", fill: accent)[Skills]
+#v(2pt)
+#line(length: 100%, stroke: 1.5pt + accent)
+#v(6pt)
+
+#grid(
+  columns: (auto, 1fr),
+  column-gutter: 12pt,
+  row-gutter: 8pt,
+  {% for skill in skills %}
+  [#rect(fill: accent.lighten(85%), radius: 2pt, inset: (x: 6pt, y: 3pt))[#text(size: 9pt, weight: "bold", fill: accent)[{{ skill.category | typst_escape }}]]],
+  [#text(size: 9.5pt)[{{ skill["items"] | join(", ") | typst_escape }}]],
+  {% endfor %}
+)
+{% endif %}
+
+{% if projects %}
+// Section: Projects
+#v(10pt)
+#text(size: 13pt, weight: "bold", fill: accent)[Projects]
+#v(2pt)
+#line(length: 100%, stroke: 1.5pt + accent)
+
+{% for proj in projects %}
+#v(8pt)
+#grid(
+  columns: (1fr, auto),
+  align: (left, right),
+  [
+    #text(size: 11pt, weight: "bold")[{{ proj.name | typst_escape }}]
+    {% if proj.tech %}#h(6pt) #text(size: 9pt, fill: muted)[{{ proj.tech }}]{% endif %}
+  ],
+  [
+    {% if proj.date %}
+    #rect(fill: light-gray, radius: 2pt, inset: (x: 6pt, y: 3pt))[
+      #text(size: 8.5pt, fill: muted)[{{ proj.date }}]
+    ]
+    {% endif %}
+  ],
+)
+{% if proj.description %}
+#text(size: 9.5pt)[{{ proj.description | typst_escape }}]
+{% endif %}
+{% if proj.highlights %}
+#v(3pt)
+{% for item in proj.highlights %}
+#grid(
+  columns: (14pt, 1fr),
+  align: (center, left),
+  [#text(fill: accent)[•]],
+  [{{ item | typst_escape }}],
+)
+#v(1pt)
+{% endfor %}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if certifications %}
+// Section: Certifications
+#v(10pt)
+#text(size: 13pt, weight: "bold", fill: accent)[Certifications]
+#v(2pt)
+#line(length: 100%, stroke: 1.5pt + accent)
+#v(6pt)
+
+{% for cert in certifications %}
+#grid(
+  columns: (14pt, 1fr),
+  align: (center, left),
+  [#text(fill: accent)[✓]],
+  [#text(weight: "bold")[{{ cert.name | typst_escape }}]{% if cert.issuer %} --- {{ cert.issuer | typst_escape }}{% endif %}{% if cert.date %} #text(fill: muted)[({{ cert.date }})]{% endif %}],
+)
+#v(3pt)
+{% endfor %}
+{% endif %}
+
+{% if languages %}
+// Section: Languages
+#v(10pt)
+#text(size: 13pt, weight: "bold", fill: accent)[Languages]
+#v(2pt)
+#line(length: 100%, stroke: 1.5pt + accent)
+#v(6pt)
+
+#grid(
+  columns: (auto, auto) * {{ ((languages | length) + 1) // 2 }},
+  column-gutter: 24pt,
+  row-gutter: 6pt,
+  {% for lang in languages %}
+  [#text(weight: "bold")[{{ lang.name | typst_escape }}] #text(fill: muted)[({{ lang.level | default("", true) }})]],
+  {% endfor %}
+)
+{% endif %}

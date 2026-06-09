@@ -1,0 +1,40 @@
+name: "Li Ming"
+
+contact:
+  email: liming@example.com
+  phone: "+86 139-1234-5678"
+  location: "Shanghai, China"
+
+summary: "Fresh graduate seeking software development position."
+
+experience: []
+
+education:
+  - institution: "Fudan University"
+    degree: "B.S. in Computer Science"
+    date: "2020.09 - 2024.06"
+    gpa: "3.5/4.0"
+    highlights:
+      - "Coursework: Data Structures, Algorithms, Operating Systems, Databases"
+      - "Dean's List 2022-2023"
+
+skills:
+  - category: "Languages"
+    items: ["Python", "Java", "C++", "JavaScript"]
+  - category: "Tools"
+    items: ["Git", "Docker", "VS Code", "MySQL"]
+
+projects:
+  - name: "Campus E-commerce Platform"
+    tech: "Spring Boot, Vue.js, MySQL"
+    date: "2024"
+    description: "A second-hand trading platform for university students."
+    highlights:
+      - "Implemented user authentication with JWT"
+      - "Supported 500+ concurrent users in load testing"
+
+languages:
+  - name: "Chinese"
+    level: "Native"
+  - name: "English"
+    level: "CET-6 580"
